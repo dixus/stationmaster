@@ -1,0 +1,17 @@
+{
+  "language": "en",
+  "name": "First Last",
+  "about": "what you work on, in half a sentence for Claude",
+  "repos": "D:/Repos",
+  "data": "",
+  "groups": ["First group", "Second group"],
+  "devops": { "organization": "", "project": "" },
+  "tasks": { "planner": "" },
+  "telegram": "",
+  "azure": { "subscription": "" },
+  "mail": { "tenant": "", "app": "", "inbox": false, "claude": false, "months": 12 },
+  "sending": { "tenant": "", "app": "", "signature": "" },
+  "dictation": { "python": "", "model": "", "words": "" },
+  "memory": { "repos": [], "folders": {} },
+  "plugins": []
+}

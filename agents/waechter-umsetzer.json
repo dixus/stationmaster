@@ -1,0 +1,20 @@
+{
+  "name": "Wächter-Umsetzer",
+  "group": "Stationmaster",
+  "order": 4,
+  "quiet": true,
+  "task": "Waechter umsetzen",
+  "purpose": "Setzt Vorschläge des Wächters um, wenn du es auf seiner Seite anklickst: ohne Fenster, in einer eigenen Kopie, abgeschottet getestet. In deinen Ordner kommt die Änderung erst mit „Übernehmen“.",
+  "startNote": "Arbeitet die Aufträge ab, die du beim Wächter gestartet hast. Wartet keiner, passiert nichts.",
+  "setup": { "script": "waechter/umsetzen.mjs", "hours": 4, "schedule": { "kind": "manual" }, "telegram": true },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/waechter-umsetzer" },
+  "steps": [
+    { "id": "auswahl", "name": "Auswahl", "kind": "script", "text": "Nimmt den ältesten wartenden Auftrag." },
+    { "id": "umsetzen", "name": "Umsetzen", "kind": "claude", "text": "Claude bestätigt die Ursache und ändert Dateien in einer eigenen Kopie, ohne Internet und ohne Programme zu starten. Freigaben, Rechte und Zugänge sind gesperrt. Bis zu vier Anläufe." },
+    { "id": "testen", "name": "Testen", "kind": "script", "text": "Die Tests laufen in Docker, ohne Netz, ohne Anmeldungen und ohne Zugriff auf den Rechner. Verglichen wird mit dem Stand vorher.", "retryTo": "umsetzen" },
+    { "id": "durchsicht", "name": "Durchsicht", "kind": "claude", "text": "Ein zweiter Claude prüft die Änderung. Schwere Mängel gehen zurück.", "retryTo": "umsetzen" },
+    { "id": "uebernehmen", "name": "Übernehmen", "kind": "human", "text": "Du liest die Änderung beim Wächter und übernimmst sie als Commit, ohne Push." }
+  ],
+  "files": ["{kern}/waechter", "{daten}/waechter-umsetzer"]
+}

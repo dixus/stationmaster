@@ -1,0 +1,17 @@
+{
+  "name": "Alarm",
+  "group": "Stationmaster",
+  "order": 2,
+  "quiet": true,
+  "task": "Zentrale Alarm",
+  "purpose": "Meldet sich an Telegram, wenn ein Agent ausfällt, steht oder viel länger braucht als sonst. Je Störung einmal am Tag, nur von 7 bis 22 Uhr.",
+  "startNote": "Prüft sofort alle Agenten. Eine Nachricht kommt nur, wenn etwas nicht stimmt.",
+  "needs": ["telegram"],
+  "setup": { "script": "morgen/lauf.mjs", "args": ["alarm"], "schedule": { "kind": "every", "minutes": 15 }, "telegram": true },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-alarm" },
+  "steps": [
+    { "id": "pruefen", "name": "Agenten prüfen", "kind": "script", "text": "Sucht nach Fehlern, Stopps und hängenden Schritten. Gemeldet wird, was bei zwei Prüfungen nacheinander besteht." }
+  ],
+  "files": ["{kern}/morgen"]
+}

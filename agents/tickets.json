@@ -1,0 +1,28 @@
+{
+  "name": "Ticket-Prüfer",
+  "group": "Entwicklung",
+  "order": 20,
+  "task": "Tickets pruefen",
+  "purpose": "Räumt nachts deine offenen Tickets auf: vergleicht jedes mit dem Code, schließt Erledigtes und Überholtes mit Kommentar, sagt, was bereit zur Umsetzung ist, und stellt zu unklaren Tickets Fragen samt besserem Text.",
+  "startNote": "Er bewertet sofort alle neuen, geänderten und lange nicht geprüften Tickets. Was zwei Durchgänge für erledigt halten, schließt er in Azure DevOps mit Kommentar.",
+  "needs": ["devops"],
+  "setup": { "script": "tickets/lauf.mjs", "schedule": { "kind": "daily", "time": "03:00" }, "telegram": true },
+  "adapter": "eigene",
+  "paths": {
+    "home": "{daten}/tickets"
+  },
+  "steps": [
+    { "id": "code", "name": "Code holen", "kind": "script", "text": "Holt den Hauptzweig aller Repositorys, die ein Plugin beschreibt, in eigene Kopien." },
+    { "id": "tickets", "name": "Tickets lesen", "kind": "script", "text": "Liest deine offenen Tickets mit Kommentaren und Pull Requests. Epics und alles, woran schon gearbeitet wird, bleibt außen vor." },
+    { "id": "bewerten", "name": "Bewerten", "kind": "claude", "text": "Claude vergleicht jedes Ticket mit dem Code, vier gleichzeitig, nur lesend und ohne Internet. Danach gelten feste Regeln, zum Beispiel ist Sicherheit nie etwas für den Umsetzer." },
+    { "id": "nutzen", "name": "Lohnt es noch?", "kind": "claude", "text": "Ein weiterer Claude prüft bei offenen Tickets nur, ob der Rest heute noch nötig ist. Wenn nicht, empfiehlt er dir das Schließen mit fertigem Kommentar. Fehler, Sicherheit und Kunden-Tickets lässt er aus." },
+    { "id": "gegenpruefung", "name": "Gegenprüfung", "kind": "claude", "text": "Ein zweiter Claude versucht zu widerlegen, dass ein Ticket erledigt ist." },
+    { "id": "schliessen", "name": "Schließen", "kind": "script", "text": "Schließt nur, was beide Durchgänge für erledigt halten und was sich seitdem nicht geändert hat. Sicherheits- und Kunden-Tickets schließt der Agent nie." },
+    { "id": "fragen", "name": "Rückfragen", "kind": "script", "text": "Schickt neue Rückfragen per Telegram, ohne Sicherheits- und Kundentickets. Beantworten kannst du sie dort mit der Ticketnummer davor." },
+    { "id": "bericht", "name": "Bericht", "kind": "script", "text": "Schickt eine Übersicht ohne Ton an Telegram. Die Einzelheiten stehen auf der Seite „Tickets“." }
+  ],
+  "files": [
+    "{kern}/tickets",
+    "{daten}/tickets"
+  ]
+}

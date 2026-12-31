@@ -1,0 +1,10 @@
+{
+  "name": "stationmaster",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Local control room for all scheduled agents on this computer",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server/index.mjs", "test": "node --import ./test/stand/vorab.mjs --test \"test/*.test.mjs\"" }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Frag mich",
+  "group": "Stationmaster",
+  "order": 5,
+  "quiet": true,
+  "onDemand": true,
+  "purpose": "Beantwortet auf der Seite „Gedächtnis“ Fragen wie „Was ist bei Chris noch offen?“ oder „Warum haben wir damals …?“ aus Aufgaben, Tickets, offenen Sitzungen und dem Gedächtnis. Mails zählen, soweit sie im Gedächtnis stehen, Teams-Nachrichten nicht.",
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-fragen" },
+  "steps": [
+    { "id": "aufgaben", "name": "Aufgaben lesen", "kind": "script", "text": "Liest offene und erledigte Aufgaben mit ihren Notizen. Geändert wird dort nichts." },
+    { "id": "gespraeche", "name": "Gespräche ergänzen", "kind": "script", "text": "Nimmt ins Gedächtnis auf, was du und Claude seit dem letzten Lesen in Claude Code geschrieben habt." },
+    { "id": "suchwoerter", "name": "Suchwörter", "kind": "claude", "text": "Claude nennt Suchwörter, zum Beispiel Kurzform und vollen Namen, und sagt mit anderen Worten, wie die Stelle lauten könnte. Es hat keine Werkzeuge, keine Dateien und kein Internet." },
+    { "id": "sammeln", "name": "Sammeln", "kind": "script", "text": "Sucht nach Wörtern und nach Bedeutung. Geht es darum, was offen ist, kommen deine eigenen Nachrichten und neuere Stellen zuerst. Kennwörter werden unkenntlich gemacht." },
+    { "id": "antwort", "name": "Antwort", "kind": "claude", "text": "Claude antwortet nur aus den gefundenen Stellen, wieder ohne Werkzeuge. Punkte ohne echte Quelle fallen weg." }
+  ],
+  "files": ["{kern}/fragen", "{daten}/fragen.json"]
+}

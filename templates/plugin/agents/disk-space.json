@@ -1,0 +1,15 @@
+{
+  "name": "Disk space",
+  "group": "Example",
+  "task": "Example disk space",
+  "purpose": "Looks how much space is left on the disk, and speaks up when it gets scarce.",
+  "startNote": "Looks right away. It takes less than a second and costs nothing.",
+  "script": "{plugin}/disk/run.mjs",
+  "adapter": "{plugin}/view.mjs#disk",
+  "paths": { "home": "{data}/disk-space" },
+  "steps": [
+    { "id": "measure", "name": "Measure", "kind": "script", "text": "Asks Windows for the free space." },
+    { "id": "report", "name": "Report", "kind": "script", "text": "Sends a message if less than a tenth is free." }
+  ],
+  "files": ["{plugin}/disk", "{data}/disk-space"]
+}

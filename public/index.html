@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Stationmaster</title>
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><img src="/icon.svg" alt="" width="28" height="28">Stationmaster</a>
+  <nav aria-label="Ansichten"><a href="#/" data-nav="">Heute</a><a href="#/dashboard" data-nav="dashboard">Dashboard</a><a href="#/gedaechtnis" data-nav="gedaechtnis">Gedächtnis</a><a href="#/tickets" data-nav="tickets">Tickets</a><a href="#/leitstand" data-nav="leitstand">Leitstand <span id="running" class="badge active" role="img" hidden></span></a><a href="#/claude" data-nav="claude">Claude Code <span id="working" class="badge active" role="img" hidden></span> <span id="asking" class="badge" hidden></span></a><details class="more" id="more"><summary>Mehr <span id="alerts" class="badge" hidden></span></summary><div><a href="#/beitraege" data-nav="beitraege">Beiträge <span id="waiting" class="badge" hidden></span></a><a href="#/produktivitaet" data-nav="produktivitaet">Produktivität</a><a href="#/log" data-nav="log">Log <span id="alertslog" class="badge" hidden></span></a><a href="#/kosten" data-nav="kosten">Kosten</a><a href="#/neu" data-nav="neu">Neuer Agent</a><a href="#/telefon" data-nav="telefon">Telefon</a><a href="#/module" data-nav="module">Module</a></div></details></nav>
+  <div class="clock"><span id="date"></span><time id="clock"></time></div>
+  <a class="eye" id="eye" href="#/waechter" data-nav="waechter" aria-label="Wächter"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path class="lid" d="M2 12C8 4 14 2 20 2s12 2 18 10c-6 8-12 10-18 10S8 20 2 12z"/><g class="ball"><circle class="iris" cx="20" cy="12" r="6.5"/><circle class="pupil" cx="20" cy="12" r="2.6"/></g></svg><span id="ideas" class="badge" hidden></span></a>
+</header>
+<main id="main" tabindex="-1"><p class="loading">Lese die Windows-Aufgabenplanung …</p></main>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="dialog"></dialog>
+<dialog id="confirm" class="confirm"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

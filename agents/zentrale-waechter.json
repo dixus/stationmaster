@@ -1,0 +1,17 @@
+{
+  "name": "Wächter",
+  "group": "Stationmaster",
+  "order": 3,
+  "quiet": true,
+  "task": "Zentrale Waechter",
+  "purpose": "Sieht sich jeden fertigen Lauf der anderen Agenten an und schlägt vor, wie sie besser werden. Steuert und ändert nichts. Seine Vorschläge stehen hinter dem Auge oben rechts.",
+  "startNote": "Sieht sofort nach neuen fertigen Läufen. Gibt es keine, passiert nichts.",
+  "setup": { "script": "waechter/lauf.mjs", "schedule": { "kind": "every", "minutes": 10 } },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-waechter" },
+  "steps": [
+    { "id": "ansehen", "name": "Lauf ansehen", "kind": "claude", "text": "Claude liest das Protokoll eines fertigen Laufs und schreibt eine Notiz, selten einen Vorschlag. Ohne Werkzeuge; jedes Zitat wird gegen das Protokoll geprüft." },
+    { "id": "woche", "name": "Wochenblick", "kind": "claude", "text": "Sonntags ab 18 Uhr: sucht Muster über alle Agenten." }
+  ],
+  "files": ["{kern}/waechter", "{daten}/zentrale-waechter"]
+}

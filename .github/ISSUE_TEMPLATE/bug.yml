@@ -1,0 +1,24 @@
+name: Bug
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out personal data. Screenshots, logs and `settings.json` can contain names, mails, paths and addresses.
+        For security holes use **Security → Report a vulnerability** instead.
+  - type: textarea
+    id: what
+    attributes: { label: What happens, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to repeat it }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, description: "Windows, `node --version`, `claude --version`, and the commit you use" }
+    validations: { required: true }
+  - type: input
+    id: modules
+    attributes: { label: Modules and plugins that are switched on }

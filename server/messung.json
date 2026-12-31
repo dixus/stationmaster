@@ -1,0 +1,28 @@
+{
+  "zeilenJePersonentag": 4096,
+  "hoechstensTageJePaket": 3,
+  "hoechstensZeilenJeDatei": 2000,
+  "spanne": [0.5, 2],
+  "pauseMinuten": 20,
+  "einzelnMinuten": 5,
+  "neubau": {
+    "zeilenJePersonenjahr": 25000, "noetigerAnteil": 0.5, "tageJePersonenjahr": 220, "pauseMinuten": 60, "anlaufMinuten": 30, "codeJeZeile": 0.8,
+    "code": "\\.(ts|tsx|mts|js|jsx|mjs|cjs|cs|py|ps1|sh|bicep|astro|svelte|vue)$",
+    "ohne": "(^|/)\\.claude/", "extra": ["marketing", "video", "buch"]
+  },
+  "gebiete": {
+    "backend": "Backend-Entwicklung", "frontend": "Frontend und Design", "grafik": "3D und Visualisierung", "test": "Qualitätssicherung", "betrieb": "Betrieb und Sicherheit",
+    "ki": "KI und Automatisierung", "produkt": "Produktmanagement", "doku": "Dokumentation", "marketing": "Marketing und Redaktion", "video": "Video und Ton", "buch": "Buch"
+  },
+  "ausgelassen": "(^|/)(node_modules|dist|generated|\\.claude/(input|archive|reviews)|Migrations)/|lock\\.(json|yaml)$|lock\\.yaml$|\\.(json|svg|csv|xml|resx|snap|xsd|wsdl|edmx|map|sql)$|\\.min\\.|\\.Designer\\.cs$",
+  "allgemein": [
+    ["(^|/)(tests?|e2e|__tests__)/|\\.(spec|test)\\.|(^|/)Tests/", "test"],
+    ["(^|/)\\.claude/specs/|KONZEPT|(^|/)(specs?|konzept)[/.]", "produkt"],
+    ["(^|/)(\\.claude|\\.mcp|mcp-servers|plugins)(/|$)|CLAUDE\\.md$", "ki"],
+    ["\\.vtt$", "video"],
+    ["(^|/)infra/|pipelines?.*\\.yml$|(^|/)\\.github/|\\.(ps1|bicep|sh|yml|yaml|tf)$|Dockerfile", "betrieb"],
+    ["\\.(md|mdx)$|(^|/)docs/", "doku"],
+    ["\\.(css|scss|html|cshtml|tsx|svelte|astro|vue|razor)$|(^|/)components/", "frontend"],
+    ["", "backend"]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Ideen",
+  "group": "Stationmaster",
+  "order": 7,
+  "quiet": true,
+  "onDemand": true,
+  "purpose": "Ordnet ein, was du auf „Heute“, unter „Gedächtnis“ oder per Telegram notierst: Projekt, Art und ob es das schon einmal gab. Gespeichert wird sofort, auch wenn das Einordnen scheitert.",
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-ideen" },
+  "steps": [
+    { "id": "suchen", "name": "Ähnliches suchen", "kind": "script", "text": "Sucht im Gedächtnis nach Wörtern und nach Bedeutung." },
+    { "id": "einordnen", "name": "Einordnen", "kind": "claude", "text": "Claude nennt Titel, Projekt und Art und weist auf Früheres hin. Es hat keine Werkzeuge, keine Dateien und kein Internet. Hinweise ohne echte Quelle fallen weg." }
+  ],
+  "files": ["{kern}/ideen", "{kern}/wissen/ideen.mjs"]
+}

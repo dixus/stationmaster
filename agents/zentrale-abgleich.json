@@ -1,0 +1,19 @@
+{
+  "name": "Abgleich",
+  "group": "Stationmaster",
+  "order": 5,
+  "quiet": true,
+  "task": "Zentrale Abgleich",
+  "purpose": "Hakt ab, was erledigt ist: im Vorschlag für heute und in deinen Aufgaben. Liest dafür deine Gespräche mit Claude Code, gesendete Mails und was in den Hauptzweigen angekommen ist. Jedes Abhaken nennt seinen Beleg und lässt sich auf „Heute“ zurücknehmen.",
+  "startNote": "Prüft sofort, was seit dem letzten Mal passiert ist. Ohne Neues kostet das nichts, sonst ein paar Cent.",
+  "setup": { "script": "abgleich/lauf.mjs", "schedule": { "kind": "every", "minutes": 5 } },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-abgleich" },
+  "steps": [
+    { "id": "bedingungen", "name": "Bedingungen", "kind": "script", "text": "Nur mit Microsoft Planner: Hakt Aufgaben ab, deren Bedingung in Azure DevOps erfüllt ist (Pull Request, Pipeline, Ticket)." },
+    { "id": "neues", "name": "Neues sammeln", "kind": "script", "text": "Neue Nachrichten aus Claude Code, gesendete Mails, neue Commits im Hauptzweig. Gibt es nichts, endet der Lauf hier." },
+    { "id": "suchen", "name": "Suchen", "kind": "claude", "text": "Ein kleines Modell nennt Punkte, die danach erledigt sein könnten. Es hat keine Werkzeuge, keine Dateien und kein Internet." },
+    { "id": "pruefen", "name": "Prüfen", "kind": "claude", "text": "Nur wenn es Kandidaten gibt: Ein größeres Modell liest genauer nach. Sicheres wird abgehakt, Wahrscheinliches steht als Hinweis über deinen Aufgaben. Ohne echte Quelle fällt ein Punkt weg." }
+  ],
+  "files": ["{kern}/abgleich", "{kern}/wissen/erledigt.mjs"]
+}

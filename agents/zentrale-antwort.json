@@ -1,0 +1,17 @@
+{
+  "name": "Antworten",
+  "group": "Stationmaster",
+  "order": 6,
+  "quiet": true,
+  "onDemand": true,
+  "purpose": "Entwirft auf „Heute“ die Antwort auf eine E-Mail, mit dem, was im Gedächtnis dazu steht. Verschickt wird sie erst, wenn du sie bestätigst.",
+  "needs": ["eingang"],
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-antwort" },
+  "steps": [
+    { "id": "anhaenge", "name": "Anhänge lesen", "kind": "claude", "text": "Fasst zusammen, was der E-Mail beilag. Programme, Archive und zu große Dateien öffnet es nicht." },
+    { "id": "suchen", "name": "Wissen suchen", "kind": "script", "text": "Sucht im Gedächtnis nach Wörtern und nach Bedeutung. E-Mails anderer Absender bleiben außen vor." },
+    { "id": "schreiben", "name": "Schreiben", "kind": "claude", "text": "Ein Modell schreibt den Entwurf und nennt seine Quellen. Es hat keine Werkzeuge, keine Dateien und kein Internet." }
+  ],
+  "files": ["{kern}/posteingang"]
+}

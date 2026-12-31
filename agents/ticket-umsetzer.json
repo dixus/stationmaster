@@ -1,0 +1,26 @@
+{
+  "name": "Ticket-Umsetzer",
+  "group": "Entwicklung",
+  "order": 21,
+  "task": "Tickets umsetzen",
+  "purpose": "Setzt nachts bis zu zwei Tickets um, die der Ticket-Prüfer für bereit hält, testet sie abgeschottet und legt sie dir als Pull Request im Entwurf vor.",
+  "startNote": "Er setzt sofort bis zu zwei bereite Tickets um und legt Pull Requests im Entwurf an. Mergen kann er nicht. Das kann ein bis zwei Stunden dauern und lastet den Rechner aus.",
+  "needs": ["devops"],
+  "setup": { "script": "tickets/umsetzen.mjs", "hours": 3, "schedule": { "kind": "daily", "time": "04:00" }, "telegram": true },
+  "adapter": "eigene",
+  "paths": {
+    "home": "{daten}/ticket-umsetzer"
+  },
+  "steps": [
+    { "id": "auswahl", "name": "Auswahl", "kind": "script", "text": "Nimmt bereite Tickets, Fehler und Kleines zuerst. Warten schon vier seiner Pull Requests auf dich, setzt er nichts um." },
+    { "id": "umsetzen", "name": "Umsetzen", "kind": "claude", "text": "Claude ändert Dateien in einer eigenen Kopie, ohne Internet und ohne Programme zu starten. Anmeldung, Rechte, Datenbank, Pipelines und Pakete sind gesperrt. Bis zu vier Anläufe." },
+    { "id": "testen", "name": "Testen", "kind": "script", "text": "Bau und Tests laufen in Docker, ohne Netz, ohne Anmeldungen und ohne Zugriff auf den Rechner. Verglichen wird mit dem Hauptzweig.", "retryTo": "umsetzen" },
+    { "id": "durchsicht", "name": "Durchsicht", "kind": "claude", "text": "Ein zweiter Claude prüft die Änderung gegen das Ticket. Schwere Mängel gehen zurück.", "retryTo": "umsetzen" },
+    { "id": "pr", "name": "Pull Request", "kind": "script", "text": "Legt Zweig und Pull Request im Entwurf an, verknüpft mit dem Ticket. Mergen musst du." },
+    { "id": "bericht", "name": "Bericht", "kind": "script", "text": "Schickt die Links ohne Ton an Telegram." }
+  ],
+  "files": [
+    "{kern}/tickets",
+    "{daten}/ticket-umsetzer"
+  ]
+}

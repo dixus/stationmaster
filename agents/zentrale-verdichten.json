@@ -1,0 +1,20 @@
+{
+  "name": "Verdichten",
+  "group": "Stationmaster",
+  "order": 8,
+  "quiet": true,
+  "task": "Zentrale Verdichten",
+  "purpose": "Hält aus deinen Gesprächen mit Claude Code fest, was bleibt: Entscheidungen mit Grund, Zusagen und offene Fragen, jeweils mit Datum und Quelle. Markiert, was überholt ist.",
+  "startNote": "Liest sofort, was in deinen Gesprächen neu ist. Kostet je nach Menge bis zu 5 $.",
+  "setup": { "script": "verdichten/lauf.mjs", "args": ["7", "5"], "schedule": { "kind": "daily", "time": "01:15" } },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-verdichten" },
+  "steps": [
+    { "id": "lesen", "name": "Neues lesen", "kind": "script", "text": "Nimmt deine Nachrichten und Claudes jeweils letzte Antwort davor. Schon Gelesenes bleibt weg." },
+    { "id": "verdichten", "name": "Verdichten", "kind": "claude", "text": "Claude hält Entscheidungen, Zusagen und offene Fragen fest. Es hat keine Werkzeuge, keine Dateien und kein Internet. Punkte ohne echte Quelle fallen weg." },
+    { "id": "abgleichen", "name": "Abgleichen", "kind": "claude", "text": "Je Projekt: Was ist durch Neueres überholt, erledigt oder doppelt?" },
+    { "id": "post", "name": "Gesendete Mails", "kind": "claude", "text": "Hält deine gesendeten Mails gegen offene Zusagen, Fragen und Aufgaben. Was danach erledigt scheint, steht als Hinweis in der Durchsicht der Woche und auf „Heute“, du entscheidest." },
+    { "id": "namen", "name": "Namen", "kind": "claude", "text": "Führt Schreibweisen derselben Person zusammen, nur wenn es sicher ist." }
+  ],
+  "files": ["{kern}/verdichten", "{kern}/wissen/fakten.mjs", "{kern}/wissen/post.mjs"]
+}

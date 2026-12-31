@@ -1,0 +1,20 @@
+{
+  "name": "Morgenbericht",
+  "group": "Stationmaster",
+  "order": 1,
+  "task": "Zentrale Morgenbericht",
+  "purpose": "Plant jeden Morgen um 7 Uhr deinen Tag, fasst gestern je Projekt zusammen und schickt die Kurzfassung mit Läufen, Freigaben und fälligen Aufgaben an Telegram.",
+  "startNote": "Schickt den Bericht sofort an Telegram.",
+  "setup": { "script": "morgen/lauf.mjs", "args": ["bericht"], "schedule": { "kind": "daily", "time": "07:00" }, "telegram": true },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-morgenbericht" },
+  "steps": [
+    { "id": "stand", "name": "Agenten lesen", "kind": "script", "text": "Fragt Stationmaster nach Läufen, Beiträgen und Meldungen aller Marken." },
+    { "id": "aufgaben", "name": "Aufgaben lesen", "kind": "script", "text": "Liest alle offenen Aufgaben. Geändert wird dort nichts." },
+    { "id": "tickets", "name": "DevOps lesen", "kind": "script", "text": "Liest deine offenen Tickets in Azure DevOps. Geändert wird dort nichts." },
+    { "id": "gestern", "name": "Gestern", "kind": "script", "text": "Liest aus Git, was du gestern fertiggestellt hast und was noch nicht zusammengeführt ist, dazu die offenen Sitzungen von Claude Code." },
+    { "id": "vorschlag", "name": "Vorschlag", "kind": "claude", "text": "Claude schreibt den Rückblick und schlägt Schwerpunkte vor. Es hat keine Werkzeuge, keine Dateien und kein Internet. Fällt es aus, kommt der Bericht ohne Vorschlag. Auf Knopfdruck formuliert es auf der Seite „Heute“ auch einen Entwurf zu einem Punkt." },
+    { "id": "bericht", "name": "Bericht", "kind": "script", "text": "Schickt alles in einer Nachricht an Telegram." }
+  ],
+  "files": ["{kern}/morgen"]
+}

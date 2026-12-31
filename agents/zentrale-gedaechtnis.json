@@ -1,0 +1,19 @@
+{
+  "name": "Gedächtnis",
+  "group": "Stationmaster",
+  "order": 6,
+  "quiet": true,
+  "task": "Zentrale Gedaechtnis",
+  "purpose": "Merkt sich dauerhaft deine Gespräche mit Claude Code, Notizen, Aufgaben, Dokumente, Commits und Berichte der Agenten, damit „Frag mich“ sie findet. Liest nur. Verlassen wird der Rechner nur von einer verschlüsselten Sicherung in deinem privaten OneDrive und von den Stellen, aus denen Claude antwortet.",
+  "startNote": "Liest sofort, was neu ist, und ordnet es bis zu acht Minuten lang ein.",
+  "setup": { "script": "wissen/lauf.mjs", "schedule": { "kind": "every", "minutes": 30 } },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-gedaechtnis" },
+  "steps": [
+    { "id": "lesen", "name": "Neues lesen", "kind": "script", "text": "Liest neue Gespräche, Notizen, Aufgaben, Dokumente, Commits, Berichte und, wenn eingerichtet, deine gesendeten Mails (nur dein eigener Text). Kennwörter werden unkenntlich gemacht. Löscht Claude Code ein Gespräch, bleibt es hier erhalten." },
+    { "id": "ausmisten", "name": "Altes entfernen", "kind": "script", "text": "Löscht Mails, die älter sind als die eingestellte Frist (sonst zwölf Monate), aus dem Gedächtnis und nach 30 Tagen die Texte aus den Protokollen der Stationmaster-Agenten. In Outlook ändert sich nichts." },
+    { "id": "sichern", "name": "Sichern", "kind": "script", "text": "Einmal am Tag: legt eine verschlüsselte Kopie in OneDrive und liest sie zur Probe zurück; sind private Projekte genannt, sind es zwei: Firma ins Firmen-OneDrive, Privates ins private. Die letzten sieben bleiben." },
+    { "id": "vektoren", "name": "Einordnen", "kind": "script", "text": "Ein kleines Modell auf diesem Rechner (Ollama, nur Prozessor) ordnet jedes Textstück nach seiner Bedeutung ein. So findet die Suche auch, was mit anderen Worten gesagt wurde." }
+  ],
+  "files": ["{kern}/wissen", "{daten}/wissen.db"]
+}

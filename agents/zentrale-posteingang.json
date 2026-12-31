@@ -1,0 +1,20 @@
+{
+  "name": "Posteingang",
+  "group": "Stationmaster",
+  "order": 5,
+  "quiet": true,
+  "task": "Zentrale Posteingang",
+  "purpose": "Liest neue E-Mails im Posteingang und zeigt auf „Heute“, welche auf dich warten. Die Texte gehen an die Modelle im eigenen Azure; sind keine eingerichtet, nur mit deiner Zustimmung an Claude. Es verschickt nichts und ändert nichts im Postfach.",
+  "startNote": "Liest sofort, was neu im Posteingang ist. Ohne Neues kostet das nichts, sonst ein paar Cent.",
+  "needs": ["eingang"],
+  "setup": { "script": "posteingang/lauf.mjs", "schedule": { "kind": "every", "minutes": 10 } },
+  "adapter": "eigene",
+  "paths": { "home": "{daten}/zentrale-posteingang" },
+  "steps": [
+    { "id": "lesen", "name": "Lesen", "kind": "script", "text": "Holt neue E-Mails, lässt Newsletter, automatische und vertrauliche aus und nimmt heraus, was du beantwortet oder aus dem Posteingang verschoben hast." },
+    { "id": "anhaenge", "name": "Anhänge lesen", "kind": "claude", "text": "Nur wenn eine E-Mail ohne ihren Anhang nicht zu verstehen ist: fasst PDF, Word, Excel, PowerPoint, Bilder und angehängte E-Mails zusammen. Gespeichert wird nur die Zusammenfassung." },
+    { "id": "einschaetzen", "name": "Einschätzen", "kind": "claude", "text": "Ein Modell sagt, ob jemand etwas von dir will und bis wann. Es hat keine Werkzeuge, keine Dateien und kein Internet." },
+    { "id": "gegenpruefen", "name": "Gegenprüfen", "kind": "claude", "text": "Sieht nach, was nach der E-Mail geschah: Antworten von Kollegen, deine gesendeten Mails, Gespräche, Commits und Aufgaben. Was belegt geklärt ist, verlässt die Liste." }
+  ],
+  "files": ["{kern}/posteingang", "{kern}/wissen/eingang.mjs", "{kern}/wissen/anhang.mjs"]
+}
